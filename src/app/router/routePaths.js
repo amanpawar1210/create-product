@@ -7,9 +7,10 @@ export const ROUTES = {
   PRODUCT_DETAILS: "/products/:id",
   EDIT_PRODUCT: "/products/edit/:id",
 
-  // 🔥 NEW: WORKFLOW MAPPING LAYER (IMPORTANT)
-  PRODUCT_WORKFLOW: "/products/:id/workflow",
+  // ================= WORKFLOW =================
+  WORKFLOW: "/workflow", // ⭐ NEW GLOBAL WORKFLOW TAB
   PRODUCT_WORKFLOW_MAP: "/products/:id/map-workflow",
+  PRODUCT_WORKFLOW: "/products/:id/workflow",
 
   // ================= QUOTES =================
   QUOTES: "/quotes",
@@ -27,10 +28,8 @@ export const ROUTES = {
   CREATE_POLICY: "/policies/create",
   POLICY_DETAILS: "/policies/:id",
 
-  // ================= PAYMENTS =================
+  // ================= ADMIN =================
   PAYMENTS: "/payments",
-
-  // ================= ADMIN / CONFIG =================
   BULK_UPLOAD: "/bulk-upload",
   USERS: "/users",
   SETTINGS: "/settings",

@@ -17,54 +17,6 @@ import {
 import { useLocation, useNavigate } from "react-router-dom";
 import { ROUTES } from "../../app/router/routePaths";
 
-const menuItems = [
-  {
-    label: "Dashboard",
-    icon: FiGrid,
-    path: ROUTES.DASHBOARD,
-  },
-  {
-    label: "Products",
-    icon: FiBox,
-    path: ROUTES.PRODUCTS,
-  },
-  {
-    label: "Quotes",
-    icon: FiFileText,
-    path: ROUTES.QUOTES,
-  },
-  {
-    label: "Proposals",
-    icon: FiSend,
-    path: ROUTES.PROPOSALS,
-  },
-  {
-    label: "Policies",
-    icon: FiShield,
-    path: ROUTES.POLICIES,
-  },
-  {
-    label: "Payments",
-    icon: FiCreditCard,
-    path: ROUTES.PAYMENTS,
-  },
-  {
-    label: "Bulk Upload",
-    icon: FiUploadCloud,
-    path: ROUTES.BULK_UPLOAD,
-  },
-  {
-    label: "Users",
-    icon: FiUsers,
-    path: ROUTES.USERS,
-  },
-  {
-    label: "Settings",
-    icon: FiSettings,
-    path: ROUTES.SETTINGS,
-  },
-];
-
 const Sidebar = ({
   sidebarOpen,
   setSidebarOpen,
@@ -74,9 +26,34 @@ const Sidebar = ({
   const navigate = useNavigate();
   const location = useLocation();
 
+  const defaultProductId = "1";
+
+  const menuItems = [
+    { label: "Dashboard", icon: FiGrid, path: ROUTES.DASHBOARD },
+    { label: "Products", icon: FiBox, path: ROUTES.PRODUCTS },
+
+    // SPECIAL WORKFLOW ITEM
+    {
+      label: "Workflow",
+      icon: FiGrid,
+      path: "WORKFLOW",
+    },
+
+    { label: "Quotes", icon: FiFileText, path: ROUTES.QUOTES },
+    { label: "Proposals", icon: FiSend, path: ROUTES.PROPOSALS },
+    { label: "Policies", icon: FiShield, path: ROUTES.POLICIES },
+    { label: "Payments", icon: FiCreditCard, path: ROUTES.PAYMENTS },
+    { label: "Bulk Upload", icon: FiUploadCloud, path: ROUTES.BULK_UPLOAD },
+    { label: "Users", icon: FiUsers, path: ROUTES.USERS },
+    { label: "Settings", icon: FiSettings, path: ROUTES.SETTINGS },
+  ];
+
+  const isWorkflowRoute = (pathname) => {
+    return pathname.includes("/workflow");
+  };
+
   return (
     <>
-      {/* Overlay */}
       {mobileSidebarOpen && (
         <div
           className="fixed inset-0 z-40 bg-black/40 md:hidden"
@@ -100,9 +77,7 @@ const Sidebar = ({
           {sidebarOpen ? (
             <div>
               <h1 className="text-lg font-semibold">Insurance Admin</h1>
-              <p className="text-[11px] text-slate-400">
-                Lifecycle Platform
-              </p>
+              <p className="text-[11px] text-slate-400">Lifecycle Platform</p>
             </div>
           ) : (
             <div className="mx-auto font-bold">IA</div>
@@ -115,7 +90,10 @@ const Sidebar = ({
             {sidebarOpen ? <FiChevronLeft /> : <FiChevronRight />}
           </button>
 
-          <button onClick={() => setMobileSidebarOpen(false)} className="md:hidden">
+          <button
+            onClick={() => setMobileSidebarOpen(false)}
+            className="md:hidden"
+          >
             <FiX />
           </button>
         </div>
@@ -125,12 +103,25 @@ const Sidebar = ({
           <nav className="space-y-1">
             {menuItems.map((item) => {
               const Icon = item.icon;
-              const isActive = location.pathname === item.path;
+
+              const isWorkflow = item.path === "WORKFLOW";
+
+              // ✅ FIXED ACTIVE LOGIC
+              const isActive =
+                isWorkflow
+                  ? isWorkflowRoute(location.pathname)
+                  : location.pathname === item.path;
 
               return (
                 <button
                   key={item.label}
                   onClick={() => {
+                    if (isWorkflow) {
+                      navigate(`/products/${defaultProductId}/workflow`);
+                      setMobileSidebarOpen(false);
+                      return;
+                    }
+
                     navigate(item.path);
                     setMobileSidebarOpen(false);
                   }}
